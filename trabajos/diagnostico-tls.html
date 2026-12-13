@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diagnóstico criptográfico de un servicio TLS</title>
+  <link href="../style/estilo.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <nav class="bg-gray-800 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="../index.html#inicio" class="font-semibold text-lg">Santiago Lorenzo</a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="../index.html#inicio" class="hover:text-blue-400 transition">Inicio</a>
+                    <a href="../index.html#sobre-mi" class="hover:text-blue-400 transition">Sobre mí</a>
+                    <a href="../index.html#certificados" class="hover:text-blue-400 transition">Certificaciones</a>
+                    <a href="../index.html#academico" class="hover:text-blue-400 transition">Académico</a>
+                    <a href="../index.html#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
+                    <a href="../writeup.html" class="hover:text-blue-400 transition">Write-ups</a>
+                </div>
+                <button id="menu-btn" type="button" class="md:hidden p-2 rounded hover:bg-gray-700 focus:outline-none"
+                    aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg id="icono-abrir" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icono-cerrar" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
+            <div class="px-4 py-2 flex flex-col">
+                <a href="../index.html#inicio" class="py-3 hover:text-blue-400 transition">Inicio</a>
+                <a href="../index.html#sobre-mi" class="py-3 hover:text-blue-400 transition">Sobre mí</a>
+                <a href="../index.html#certificados" class="py-3 hover:text-blue-400 transition">Certificaciones</a>
+                <a href="../index.html#academico" class="py-3 hover:text-blue-400 transition">Académico</a>
+                <a href="../index.html#proyectos" class="py-3 hover:text-blue-400 transition">Proyectos</a>
+                <a href="../writeup.html" class="py-3 hover:text-blue-400 transition">Write-ups</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
+
+    <h1 class="text-3xl md:text-4xl font-bold mb-2 break-words">🔐 Diagnóstico criptográfico de un servicio TLS</h1>
+    <p class="text-gray-400 text-sm mb-8">📅 Septiembre 2026 | Materia: Introducción a la Criptografía (UGR) | Trabajo en equipo (6 integrantes)</p>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">📝 Descripción</h2>
+        <p class="text-gray-300 leading-relaxed">
+            Diagnóstico de la configuración TLS de <code>www.google.com</code>, contrastado con un caso controlado
+            con certificado autofirmado (<code>self-signed.badssl.com</code>). Las pruebas se limitaron a conexiones TLS,
+            consulta de certificados y solicitudes normales: no hubo escaneo de puertos, explotación ni fuerza bruta.
+            Cada conclusión se apoya en evidencia capturada y en el RFC correspondiente.
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">🛠️ Entorno y herramientas</h2>
+        <p class="text-gray-300 mb-4">
+            Kali Linux con OpenSSL 3.6, capturas con tcpdump y análisis con Wireshark y tshark, usando archivos de claves
+            (<code>-keylogfile</code>) para descifrar el handshake. Algunos de los comandos utilizados:
+        </p>
+        <pre><code class="language-bash">
+# Negociar TLS 1.3 y ver la cadena de certificados
+openssl s_client -connect www.google.com:443 -servername www.google.com -tls1_3 -showcerts &lt;/dev/null
+
+# Validación estricta de cadena y nombre contra el trust store
+openssl s_client -connect www.google.com:443 -servername www.google.com -tls1_3 \
+  -CAfile /etc/ssl/certs/ca-certificates.crt -verify_hostname www.google.com -verify_return_error &lt;/dev/null
+
+# Forzar una versión deprecada para comprobar si el servidor la acepta
+openssl s_client -connect www.google.com:443 -servername www.google.com -tls1 -cipher 'ALL:@SECLEVEL=0' -msg &lt;/dev/null
+
+# Guardar las claves de sesión para descifrar la captura en Wireshark
+openssl s_client -connect www.google.com:443 -servername www.google.com -tls1_3 -keylogfile tls13.keys
+        </code></pre>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">🤝 TLS 1.2 frente a TLS 1.3</h2>
+        <div class="overflow-x-auto">
+        <table class="w-full text-sm text-gray-300 bg-gray-800 rounded-lg">
+            <thead><tr><th class="text-left p-2 border-b border-gray-600">Aspecto</th><th class="text-left p-2 border-b border-gray-600">TLS 1.2</th><th class="text-left p-2 border-b border-gray-600">TLS 1.3</th></tr></thead>
+            <tbody>
+<tr><td class="p-2 border-b border-gray-700 align-top">Suite negociada</td><td class="p-2 border-b border-gray-700 align-top">ECDHE-ECDSA-CHACHA20-POLY1305</td><td class="p-2 border-b border-gray-700 align-top">TLS_AES_256_GCM_SHA384</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">Acuerdo de claves</td><td class="p-2 border-b border-gray-700 align-top">ECDHE con X25519</td><td class="p-2 border-b border-gray-700 align-top">X25519MLKEM768 (híbrido post-cuántico)</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">Vuelos hasta el primer dato</td><td class="p-2 border-b border-gray-700 align-top">2 RTT</td><td class="p-2 border-b border-gray-700 align-top">1 RTT</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">Certificado en la captura</td><td class="p-2 border-b border-gray-700 align-top">Visible en claro</td><td class="p-2 border-b border-gray-700 align-top">Cifrado desde el ServerHello</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">Derivación de claves</td><td class="p-2 border-b border-gray-700 align-top">PRF basada en HMAC</td><td class="p-2 border-b border-gray-700 align-top">HKDF sobre el transcript</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="text-gray-300 mt-4">
+            TLS 1.3 reduce a la mitad los viajes de ida y vuelta y deja de exponer el certificado, aunque su handshake pesa
+            más por el <code>key_share</code> híbrido (1216 bytes del cliente frente a 32 de X25519). Con las claves
+            cargadas en Wireshark se comprobó que el mismo registro que sin claves figura como <em>Application Data</em>
+            contiene <em>Encrypted Extensions, Certificate, CertificateVerify y Finished</em>.
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">📜 Certificados X.509 y caso controlado</h2>
+        <p class="text-gray-300 mb-4">
+            Se analizó la cadena completa (hoja, intermedio WE2 y raíz GTS Root R4), sus extensiones (SAN, Key Usage,
+            Extended Key Usage, Basic Constraints) y la validación contra el trust store del sistema. En el caso
+            controlado, el certificado autofirmado hace que la validación estricta corte la conexión (error 18), pero
+            sin <code>-verify_return_error</code> el handshake se completa igual: el canal queda cifrado pero sin
+            autenticación, lo que habilita un ataque de intermediario (MITM).
+        </p>
+        <p class="text-gray-300">
+            También se verificó que los valores <code>Random</code> y <code>key_share</code> cambian en cada conexión, y se
+            analizó la entropía de contraseñas: una contraseña como <code>P@ssw0rd123!</code> tiene 78,84 bits teóricos,
+            pero aparece entre las primeras 49 candidatas de un diccionario.
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">🧯 Hallazgos priorizados</h2>
+        <div class="overflow-x-auto">
+        <table class="w-full text-sm text-gray-300 bg-gray-800 rounded-lg">
+            <thead><tr><th class="text-left p-2 border-b border-gray-600">#</th><th class="text-left p-2 border-b border-gray-600">Hallazgo</th><th class="text-left p-2 border-b border-gray-600">Riesgo</th><th class="text-left p-2 border-b border-gray-600">Recomendación</th></tr></thead>
+            <tbody>
+<tr><td class="p-2 border-b border-gray-700 align-top">1</td><td class="p-2 border-b border-gray-700 align-top">Certificado autofirmado (caso controlado): cifrado sin autenticación</td><td class="p-2 border-b border-gray-700 align-top">Alto</td><td class="p-2 border-b border-gray-700 align-top">Nunca desactivar la validación; emitir con una CA pública (por ejemplo, ACME) o instalar la CA interna en el trust store</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">2</td><td class="p-2 border-b border-gray-700 align-top">Contraseña de alta entropía teórica pero fácil de adivinar</td><td class="p-2 border-b border-gray-700 align-top">Alto</td><td class="p-2 border-b border-gray-700 align-top">Blocklist, mínimo de 15 caracteres como único factor (NIST SP 800-63B-4), MFA y almacenamiento con Argon2id y salt</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">3</td><td class="p-2 border-b border-gray-700 align-top">El servidor acepta TLS 1.0 y 1.1 con una suite CBC + SHA-1</td><td class="p-2 border-b border-gray-700 align-top">Medio</td><td class="p-2 border-b border-gray-700 align-top">Deshabilitar versiones inferiores a 1.2 (RFC 8996) y fijar <code>MinProtocol = TLSv1.2</code> en los clientes</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">4</td><td class="p-2 border-b border-gray-700 align-top">TLS 1.2 solo negocia X25519 clásico, sin intercambio post-cuántico</td><td class="p-2 border-b border-gray-700 align-top">Bajo</td><td class="p-2 border-b border-gray-700 align-top">Preferir TLS 1.3 y retirar 1.2 cuando los clientes lo permitan</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">5</td><td class="p-2 border-b border-gray-700 align-top">Cadena de certificados correcta y de vigencia corta (fortaleza)</td><td class="p-2 border-b border-gray-700 align-top">Bajo</td><td class="p-2 border-b border-gray-700 align-top">Mantener la renovación automática y validar siempre cadena y nombre</td></tr>
+            </tbody>
+        </table>
+        </div>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">✅ Conclusiones</h2>
+        <p class="text-gray-300">
+            El servicio ofrece TLS 1.3 con cifrado autenticado, forward secrecy y acuerdo de claves híbrido post-cuántico,
+            sobre una cadena de certificados válida; la salvedad es que sigue aceptando TLS 1.0 y 1.1 cuando se fuerzan.
+            El caso autofirmado demuestra que cifrar no es lo mismo que autenticar, y el análisis de contraseñas, que la
+            entropía teórica no equivale a resistencia real.
+        </p>
+    </section>
+
+    <div class="mt-10">
+        <a href="../index.html#academico"
+            class="inline-block bg-blue-500 px-6 py-2 rounded-lg text-white hover:bg-blue-700 transition">
+            ← Volver a Trabajos académicos
+        </a>
+    </div>
+
+    </main>
+
+    <script src="../js/menu.js"></script>
+</body>
+</html>

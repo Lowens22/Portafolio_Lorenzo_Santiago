@@ -21,7 +21,9 @@
                 </div>
                 <div class="hidden md:flex space-x-4">
                     <a href="index.html#inicio" class="hover:text-blue-400 transition">Inicio</a>
+                    <a href="index.html#sobre-mi" class="hover:text-blue-400 transition">Sobre mí</a>
                     <a href="index.html#certificados" class="hover:text-blue-400 transition">Certificaciones</a>
+                    <a href="index.html#academico" class="hover:text-blue-400 transition">Académico</a>
                     <a href="index.html#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
                     <a href="writeup.html" class="hover:text-blue-400 transition">Write-ups</a>
                 </div>
@@ -39,7 +41,9 @@
         <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
             <div class="px-4 py-2 flex flex-col">
                 <a href="index.html#inicio" class="py-3 hover:text-blue-400 transition">Inicio</a>
+                <a href="index.html#sobre-mi" class="py-3 hover:text-blue-400 transition">Sobre mí</a>
                 <a href="index.html#certificados" class="py-3 hover:text-blue-400 transition">Certificaciones</a>
+                <a href="index.html#academico" class="py-3 hover:text-blue-400 transition">Académico</a>
                 <a href="index.html#proyectos" class="py-3 hover:text-blue-400 transition">Proyectos</a>
                 <a href="writeup.html" class="py-3 hover:text-blue-400 transition">Write-ups</a>
             </div>
@@ -53,14 +57,51 @@
             class="absolute inset-0 -z-10 w-full h-full object-cover object-right md:object-center opacity-40">
         <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
             <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-white">¡Hola! Soy Santiago Lorenzo</h1>
-            <p class="mt-4 text-lg text-white">Pentester Junior | Ciberseguridad ofensiva</p>
+            <p class="mt-4 text-lg text-white">Analista en Ciberseguridad | Orientado a SOC y NOC</p>
             <a href="./Assets/CV_Lorenzo_Santiago.pdf" download="CV_Lorenzo_Santiago"
                 class="mt-6 inline-block bg-blue-500 px-6 py-2 rounded-lg text-white hover:bg-blue-700">Descargar mi Curriculum Vitae
             </a>
         </div>
     </header>
 
-    <div id="certificados" class="max-w-5xl mx-4 xl:mx-auto bg-white p-4 md:p-6 rounded-lg shadow-md">
+    <!-- Sobre mí -->
+    <section id="sobre-mi" class="container mx-auto px-4 md:px-8 py-16">
+        <h2 class="text-3xl font-semibold mb-6">Sobre mí</h2>
+        <div class="grid gap-6 md:grid-cols-5">
+            <div class="md:col-span-3 space-y-4 text-gray-300 leading-relaxed">
+                <p>
+                    Soy estudiante del último año de Analista en Ciberseguridad en la Universidad del Gran Rosario.
+                    Mi base viene de la programación: hice un colegio técnico y cursé dos años de Analista en
+                    Programación, algo que hoy me ayuda a leer código, entender por qué fallan las aplicaciones
+                    y automatizar tareas.
+                </p>
+                <p>
+                    Busco mi primera experiencia en un SOC o NOC: monitorear, detectar y responder a incidentes.
+                    Me interesa el análisis de tráfico y de registros, y entender qué deja cada ataque en la red y en
+                    los sistemas. Por eso practico también del lado ofensivo, en laboratorios como Dockerlabs y VulnHub,
+                    y documento cada máquina que resuelvo en mis
+                    <a href="writeup.html" class="text-blue-400 hover:underline">write-ups</a>:
+                    conocer cómo se ataca me ayuda a saber qué buscar al defender.
+                </p>
+            </div>
+            <div class="md:col-span-2 bg-gray-800 p-6 rounded-lg">
+                <h3 class="text-xl font-semibold mb-4">Formación</h3>
+                <ul class="space-y-4">
+                    <li>
+                        <p class="font-semibold">Analista en Ciberseguridad</p>
+                        <p class="text-gray-300 text-sm">Universidad del Gran Rosario (UGR) · a distancia</p>
+                        <p class="text-gray-400 text-sm">En curso, último año · egreso estimado: mediados de 2027</p>
+                    </li>
+                    <li>
+                        <p class="font-semibold">Analista en Programación</p>
+                        <p class="text-gray-400 text-sm">Dos años cursados</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <div id="certificados" class="max-w-5xl mx-4 xl:mx-auto mt-4 bg-white p-4 md:p-6 rounded-lg shadow-md">
         <h1 class="text-2xl font-bold text-gray-800 mb-4">Certificaciones:</h1>
         <p class="text-gray-600 mb-10"></p>
 
@@ -155,6 +196,56 @@
 
 
 
+
+    <!-- Trabajos académicos -->
+    <section id="academico" class="container mx-auto px-4 md:px-8 pt-16">
+        <h2 class="text-3xl font-semibold mb-2">Trabajos académicos</h2>
+        <p class="text-gray-400 mb-6">Trabajos de la carrera de Analista en Ciberseguridad (UGR).</p>
+        <div class="space-y-6">
+            <div class="bg-gray-800 p-6 rounded-lg project-card">
+                <p class="text-sm text-blue-300 mb-1">Introducción a la Criptografía · Trabajo en equipo · Septiembre 2026</p>
+                <h3 class="text-2xl font-semibold">Diagnóstico criptográfico de un servicio TLS</h3>
+                <p class="mt-2 text-gray-300">
+                    Análisis de TLS 1.2 y TLS 1.3 sobre un sitio real con OpenSSL, tcpdump y Wireshark: handshakes,
+                    intercambio de claves híbrido post-cuántico, cadena de certificados X.509, versiones deprecadas
+                    y cinco hallazgos priorizados con recomendaciones.
+                </p>
+                <a href="trabajos/diagnostico-tls.html" class="inline-block mt-3 text-blue-400 hover:underline">Ver resumen →</a>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-lg project-card">
+                <p class="text-sm text-blue-300 mb-1">Desarrollo de Software Seguro · Trabajo en equipo · Noviembre 2026</p>
+                <h3 class="text-2xl font-semibold">Del código al incidente: ataque a la cadena de frío</h3>
+                <p class="mt-2 text-gray-300">
+                    Análisis del sabotaje a los controladores de refrigeración de supermercados franceses (octubre de 2026):
+                    vulnerabilidades, cadena de ataque, fallas en el ciclo de desarrollo y controles, más un laboratorio
+                    propio en Python que reproduce, corrige y detecta las fallas.
+                </p>
+                <a href="trabajos/del-codigo-al-incidente.html" class="inline-block mt-3 text-blue-400 hover:underline">Ver resumen →</a>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-lg project-card">
+                <p class="text-sm text-blue-300 mb-1">Tratamiento de Vulnerabilidades · Individual · Primer cuatrimestre 2026</p>
+                <h3 class="text-2xl font-semibold">Laboratorios de vulnerabilidades web</h3>
+                <p class="mt-2 text-gray-300">
+                    Montaje de un entorno de pruebas en Debian y explotación, análisis y propuesta de mitigación de
+                    vulnerabilidades web en aplicaciones deliberadamente vulnerables: DVWA, OWASP Mutillidae II y bWAPP.
+                </p>
+                <div class="mt-3 flex flex-wrap gap-2 text-sm">
+                    <span class="bg-gray-700 px-2 py-1 rounded">Inyección SQL</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">XSS</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">CSRF</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">IDOR</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">Inyección de comandos</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">LFI / path traversal</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">Subida de archivos</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">PHP code injection</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">HTML injection</span>
+                    <span class="bg-gray-700 px-2 py-1 rounded">Fuerza bruta</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- Proyectos -->
     <section id="proyectos" class="container mx-auto px-4 md:px-8 py-16">

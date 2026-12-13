@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Del código al incidente</title>
+  <link href="../style/estilo.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>hljs.highlightAll();</script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+    <nav class="bg-gray-800 text-white sticky top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="../index.html#inicio" class="font-semibold text-lg">Santiago Lorenzo</a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="../index.html#inicio" class="hover:text-blue-400 transition">Inicio</a>
+                    <a href="../index.html#sobre-mi" class="hover:text-blue-400 transition">Sobre mí</a>
+                    <a href="../index.html#certificados" class="hover:text-blue-400 transition">Certificaciones</a>
+                    <a href="../index.html#academico" class="hover:text-blue-400 transition">Académico</a>
+                    <a href="../index.html#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
+                    <a href="../writeup.html" class="hover:text-blue-400 transition">Write-ups</a>
+                </div>
+                <button id="menu-btn" type="button" class="md:hidden p-2 rounded hover:bg-gray-700 focus:outline-none"
+                    aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg id="icono-abrir" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icono-cerrar" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
+            <div class="px-4 py-2 flex flex-col">
+                <a href="../index.html#inicio" class="py-3 hover:text-blue-400 transition">Inicio</a>
+                <a href="../index.html#sobre-mi" class="py-3 hover:text-blue-400 transition">Sobre mí</a>
+                <a href="../index.html#certificados" class="py-3 hover:text-blue-400 transition">Certificaciones</a>
+                <a href="../index.html#academico" class="py-3 hover:text-blue-400 transition">Académico</a>
+                <a href="../index.html#proyectos" class="py-3 hover:text-blue-400 transition">Proyectos</a>
+                <a href="../writeup.html" class="py-3 hover:text-blue-400 transition">Write-ups</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
+
+    <h1 class="text-3xl md:text-4xl font-bold mb-2 break-words">🧊 Del código al incidente: ataque a la cadena de frío</h1>
+    <p class="text-gray-400 text-sm mb-8">📅 Noviembre 2026 | Materia: Desarrollo de Software Seguro (UGR) | Trabajo en equipo (3 integrantes)</p>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">📝 Resumen del caso</h2>
+        <p class="text-gray-300 leading-relaxed mb-4">
+            Entre el 11 y el 12 de octubre de 2026, cientos de supermercados franceses quedaron con sus sistemas de frío
+            fuera de control: los atacantes manipularon a distancia controladores de refrigeración Danfoss y forzaron un
+            ciclo de descongelamiento continuo que llevó las cámaras hasta 50 °C durante unas seis horas. Se descartaron
+            toneladas de alimentos y hubo focos de incendio.
+        </p>
+        <p class="text-gray-300 leading-relaxed">
+            El trabajo reconstruye el incidente "del código al incidente": qué vulnerabilidad lo permitió, cómo se
+            explotó, qué impacto tuvo, en qué etapa del ciclo de desarrollo debió frenarse y con qué controles se habría
+            evitado. Como el vector exacto no se confirmó públicamente, la relación entre las vulnerabilidades y el ataque
+            se presenta como una hipótesis fundamentada.
+        </p>
+    </section>
+
+    <section class="mb-8 bg-gray-800 p-4 rounded-lg">
+        <h2 class="text-xl font-semibold mb-2">🙋 Mi parte en el trabajo</h2>
+        <p class="text-gray-300">
+            Estuve a cargo de las secciones de <strong>vulnerabilidad</strong> y <strong>explotación</strong>: el análisis
+            de los CVE y su clasificación CWE, y la cadena de ataque conceptual. La hipótesis, el laboratorio y las
+            conclusiones los desarrollamos en conjunto.
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">🐞 Vulnerabilidades analizadas</h2>
+        <div class="overflow-x-auto">
+        <table class="w-full text-sm text-gray-300 bg-gray-800 rounded-lg">
+            <thead><tr><th class="text-left p-2 border-b border-gray-600">CVE</th><th class="text-left p-2 border-b border-gray-600">Tipo</th><th class="text-left p-2 border-b border-gray-600">CWE</th><th class="text-left p-2 border-b border-gray-600">CVSS</th></tr></thead>
+            <tbody>
+<tr><td class="p-2 border-b border-gray-700 align-top">CVE-2025-41450</td><td class="p-2 border-b border-gray-700 align-top">Bypass de autenticación mediante una “clave del día” derivada de la fecha del equipo</td><td class="p-2 border-b border-gray-700 align-top">CWE-305</td><td class="p-2 border-b border-gray-700 align-top">8.2</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">CVE-2025-41451</td><td class="p-2 border-b border-gray-700 align-top">Inyección de comandos del sistema operativo en la configuración del correo de alertas (requiere autenticación)</td><td class="p-2 border-b border-gray-700 align-top">CWE-77</td><td class="p-2 border-b border-gray-700 align-top">8.7</td></tr>
+<tr><td class="p-2 border-b border-gray-700 align-top">CVE-2025-41452</td><td class="p-2 border-b border-gray-700 align-top">Inyección de configuración de Nginx que permite una denegación de servicio (requiere autenticación)</td><td class="p-2 border-b border-gray-700 align-top">CWE-15</td><td class="p-2 border-b border-gray-700 align-top">6.8</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <p class="text-gray-300 mt-4">
+            Los parches existían desde 2025, pero los equipos atacados corrían firmware viejo o fuera de soporte y
+            estaban expuestos a Internet. No fue un 0-day, sino una falla de diseño sumada a una mala gestión de parches.
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">⛓️ Cadena de ataque (hipótesis)</h2>
+        <ol class="list-decimal list-inside text-gray-300 space-y-2">
+            <li><strong>Reconocimiento:</strong> búsqueda de controladores expuestos con motores como Shodan o Censys (miles de equipos accesibles, la mayoría en Francia).</li>
+            <li><strong>Acceso inicial:</strong> cálculo de la "clave del día" para entrar como personal de mantenimiento sin conocer la contraseña.</li>
+            <li><strong>Acción sobre el objetivo:</strong> abuso de una función legítima, el ciclo de descongelamiento, sin instalar malware.</li>
+            <li><strong>Escala:</strong> repetición coordinada sobre cientos de equipos en una sola noche, lo que sugiere automatización.</li>
+        </ol>
+        <p class="text-gray-300 mt-4">
+            El análisis se mantuvo a nivel conceptual, con fines defensivos: no incluye código de explotación ni el
+            algoritmo real de la clave, siguiendo el mismo criterio de los investigadores que descubrieron la falla.
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">💥 Impacto y falla en el ciclo de desarrollo</h2>
+        <p class="text-gray-300 mb-4">
+            El daño fue físico: se comprometieron la integridad y la disponibilidad de un proceso real, no la
+            confidencialidad de datos. Es un ejemplo claro de por qué en sistemas OT la prioridad de la tríada CID se
+            invierte respecto de la informática de oficina.
+        </p>
+        <p class="text-gray-300">
+            La falla raíz es de <strong>diseño</strong>: un acceso de mantenimiento basado en un dato público. Un modelado
+            de amenazas con STRIDE la habría marcado como inaceptable desde la primera fila (suplantación). La inyección
+            de comandos, en cambio, es un error de implementación que detecta cualquier análisis estático (SAST).
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">🧪 Laboratorio: FrigoControl DEMO</h2>
+        <p class="text-gray-300 mb-4">
+            Para pasar a la práctica armamos una aplicación web ficticia en Python, en una máquina virtual Kali aislada,
+            con una versión vulnerable a propósito y otra corregida. No es software de ningún fabricante real.
+        </p>
+        <p class="text-gray-300 mb-2"><strong>Falla 1: autenticación predecible.</strong> La clave de mantenimiento se calcula a partir de la fecha:</p>
+        <pre><code class="language-python">
+def codigo_del_dia_INSEGURO():  # derivable de la fecha
+    hoy = datetime.date.today()
+    return str((hoy.day * 100 + hoy.month) ^ 1234)
+        </code></pre>
+        <p class="text-gray-300 mt-2 mb-4">
+            Corrección: se elimina la clave del día y se usa un secreto aleatorio por instalación, con comparación en
+            tiempo constante y bloqueo tras varios intentos.
+        </p>
+        <p class="text-gray-300 mb-2"><strong>Falla 2: inyección de comandos.</strong> El host que escribe el usuario se concatena en un comando de shell, así que <code>localhost; id</code> ejecuta también <code>id</code>:</p>
+        <pre><code class="language-python">
+# Vulnerable: concatena la entrada del usuario y usa el shell
+comando = "ping -c 1 " + host
+os.popen(comando).read()
+
+# Corregido: lista blanca de caracteres y lista de argumentos, sin shell
+subprocess.run(["ping", "-c", "1", host], shell=False)
+        </code></pre>
+        <p class="text-gray-300 mt-4">
+            <strong>Detección:</strong> el analizador estático Bandit marca la versión vulnerable con severidad alta
+            (B605, CWE-78), y en la versión corregida ese hallazgo desaparece. Integrado al pipeline de desarrollo, un
+            control así frena la publicación del código inseguro.
+        </p>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-2xl font-semibold mb-2">✅ Conclusiones</h2>
+        <p class="text-gray-300">
+            Las dos fallas nacen de decisiones evitables y se pueden corregir con prácticas básicas de desarrollo seguro
+            (modelado de amenazas, validación de entrada, mínimo privilegio y gestión de parches) y detectar con
+            herramientas gratuitas. No hacía falta tecnología sofisticada ni para atacar ni para defender: la diferencia
+            está en aplicar los controles a tiempo.
+        </p>
+    </section>
+
+    <div class="mt-10">
+        <a href="../index.html#academico"
+            class="inline-block bg-blue-500 px-6 py-2 rounded-lg text-white hover:bg-blue-700 transition">
+            ← Volver a Trabajos académicos
+        </a>
+    </div>
+
+    </main>
+
+    <script src="../js/menu.js"></script>
+</body>
+</html>
