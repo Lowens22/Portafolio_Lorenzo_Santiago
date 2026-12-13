@@ -47,7 +47,7 @@
     <section class="mb-10">
       <h2 class="text-2xl font-semibold mb-2">🔍 Reconocimiento</h2>
       <pre><code class="language-bash">
-            sudo nmap -p- -open -O -sS -sCV -min-rate 5000 -n -Pn -vvv 172.17.0.2
+            sudo nmap -p- --open -O -sS -sCV --min-rate 5000 -n -Pn -vvv 172.17.0.2
 
             PORT    STATE SERVICE     VERSION
             22/tcp  open  ssh         OpenSSH 9.2p1 (Debian 12)
@@ -111,7 +111,7 @@ smb: \> ls
 
 smb: \> get proteccion_del_reino
         </code></pre>
-        <p class="text-gray-300">Contenido de el archivo proteccion_del_reino</p>
+        <p class="text-gray-300">Contenido del archivo proteccion_del_reino</p>
     
         <img src="../Assets/winterfell/4-proteccion-del-reino.png" class="mt-4 mb-4 rounded-lg shadow-lg" alt="inicio">
 

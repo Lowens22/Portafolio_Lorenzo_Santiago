@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Library</title>
+  <title>Elevator</title>
   <link href="../style/estilo.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
   <link rel="stylesheet"
@@ -33,7 +33,7 @@
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
-    <h1 class="text-4xl font-bold mb-2">🔹Maquina: elevator</h1>
+    <h1 class="text-4xl font-bold mb-2">🔹Máquina: Elevator</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 15/12/2025 | Categoría: LINUX </p>
 
     <section class="mb-8">
@@ -52,7 +52,7 @@
             Una vez dentro del sistema como usuario limitado, buscamos posibles vectores de escalada de privilegios.
         </p>
         <pre><code class="language-bash">
-            sudo nmap -p- -open -sS -sC -sV --min-rate 5000 -n -Pn 172.17.0.2
+            sudo nmap -p- --open -sS -sC -sV --min-rate 5000 -n -Pn 172.17.0.2
 
             PORT   STATE SERVICE VERSION
             80/tcp open  http    Apache httpd 2.4.62 ((Debian))
@@ -61,7 +61,7 @@
         </code></pre>
 
         <p class="text-gray-300 mt-4">
-            en el http hacemos descubrimiento con gobuster
+            En el HTTP hacemos descubrimiento de directorios con Gobuster:
         </p>
 
         <pre><code class="language-bash">
@@ -83,10 +83,11 @@
 
         <img src="../Assets/elevator/1-archivo.png" class="mt-4 mb-4 rounded-lg shadow-lg" alt="inicio">
 
+    </section>
     <section class="mb-8">
         <p class="text-gray-300 mb-4">
-            Ahora para hacer el bypass, creamos un archivo con la extension .php.jpg 
-            en el cual tiene una rever shell de php pentestmonkey, mientras nos ponemos a la escucha con:
+            Ahora para hacer el bypass, creamos un archivo con la extensión .php.jpg 
+            que contiene la reverse shell en PHP de pentestmonkey, mientras nos ponemos a la escucha con:
         </p>
 
         <pre><code class="language-bash">
@@ -177,7 +178,7 @@
         </code></pre>
 
         <p class="text-gray-300 mt-4">
-            No se puede ejecutar binarios compilados directamente (no están en sudoers).
+            No se pueden ejecutar binarios compilados directamente (no están en sudoers).
             Explotación correcta usando GTFOBins (gcc -wrapper).
             Explotación:
         </p>

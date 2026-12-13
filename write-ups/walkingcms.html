@@ -37,7 +37,7 @@
         <section class="mb-10">
         <h2 class="text-2xl font-semibold mb-2">📝 Descripción</h2>
         <p class="text-gray-300 leading-relaxed">
-            Reto en el cual tendremos que hacer fuerza bruta en un wordpress, crear una rever shell y finalizar con una 
+            Reto en el cual tendremos que hacer fuerza bruta en un WordPress, crear una reverse shell y finalizar con una 
             escalada de privilegios a <code>root</code>.
         </p>
         </section>
@@ -46,14 +46,14 @@
         <section class="mb-10">
         <h2 class="text-2xl font-semibold mb-2">🔍 Reconocimiento</h2>
         <pre><code class="language-bash">
-                sudo nmap -p- -open -O -sSC -min-rate 5000 -n -Pn 172.17.0.2
+                sudo nmap -p- --open -O -sSC --min-rate 5000 -n -Pn 172.17.0.2
 
                 PORT   STATE SERVICE
                 80/tcp open  http
                 |_http-title: Apache2 Debian Default Page: It works
 
             </code></pre>
-        <p class="text-gray-300">Para conocer mas de HTTP:</p>
+        <p class="text-gray-300">Para conocer más del servicio HTTP:</p>
                 <pre><code class="language-bash">
                 sudo nmap -p80 -O -sV 172.17.0.2
 
@@ -90,7 +90,7 @@
         </section>
 
         <section class="mb-10">
-            <h2 class="text-2xl font-semibold mb-2">📦wpsacan</h2>
+            <h2 class="text-2xl font-semibold mb-2">📦 WPScan</h2>
             <pre><code class="language-bash">
             wpscan --url http://172.17.0.2/wordpress/ --enumerate u
             [i] User(s) Identified:
@@ -105,13 +105,13 @@
 
             </code></pre>
 
-            <p class="text-gray-300">Ya tenenemos acceso</p>
+            <p class="text-gray-300">Ya tenemos acceso.</p>
 
             <img src="../Assets/walkingcms/1-wordpress.png" class="mt-4 mb-4 rounded-lg shadow-lg" alt="inicio">
 
             
-            <p class="text-gray-300">ahora modificamos el archivo fuctions.php para devolvernos una shell 
-            o se puede crear otro archivo que contenga(entre las etiquetas de php):
+            <p class="text-gray-300">Ahora modificamos el archivo functions.php para que nos devuelva una shell 
+            (o se puede crear otro archivo) que contenga, entre las etiquetas de PHP:
             </p>
             <pre><code class="language-bash">
             
@@ -137,7 +137,7 @@
         <!-- ROOT -->
         <section class="mb-10">
         <h2 class="text-2xl font-semibold mb-2">👑 Escalada a root</h2>
-        <p class="text-gray-300">Miramos los premisos SUID</p>
+        <p class="text-gray-300">Miramos los permisos SUID</p>
 
 
         <pre><code class="language-bash">
@@ -168,7 +168,7 @@
         <!-- RESULTADO -->
         <section class="mb-12">
         <h2 class="text-2xl font-semibold mb-2">🏁 Resultado</h2>
-        <p class="text-gray-300">Acceso total a la máquina con privilegios de <code>root</code>
+        <p class="text-gray-300">Acceso total a la máquina con privilegios de <code>root</code>.</p>
         </section>
 
         <div class="mt-10">

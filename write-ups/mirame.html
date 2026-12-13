@@ -37,7 +37,7 @@
         <section class="mb-10">
         <h2 class="text-2xl font-semibold mb-2">📝 Descripción</h2>
         <p class="text-gray-300 leading-relaxed">
-            Reto en el cual tendremos que hacer un aqlinjecion en un login, decifrar que contiene una imagen, extraer el archivo que contenia,
+            Reto en el cual tendremos que hacer una inyección SQL en un login, descubrir qué contiene una imagen, extraer el archivo oculto,
             descifrar la contraseña para mostrar su contenido y finalizar con una 
             escalada de privilegios a <code>root</code>.
         </p>
@@ -47,7 +47,7 @@
         <section class="mb-10">
         <h2 class="text-2xl font-semibold mb-2">🔍 Reconocimiento</h2>
         <pre><code class="language-bash">
-            sudo nmap -p- -open -O -sS -sCV -min-rate 5000 -n -Pn 172.17.0.2
+            sudo nmap -p- --open -O -sS -sCV --min-rate 5000 -n -Pn 172.17.0.2
 
             PORT   STATE SERVICE VERSION
             22/tcp open  ssh     OpenSSH 9.2p1 Debian 2+deb12u3 (protocol 2.0)
@@ -75,12 +75,12 @@
             <p class="text-gray-300">El directorio <code>/auth.php</code> nos importa.</p>
         </section>
         <img src="../Assets/mirame/1-auth.png" class="mt-4 mb-4 rounded-lg shadow-lg" alt="inicio">
-        <p class="text-gray-300">Ingresando ' OR 1=1 -- ' vemos que si podremos realizar el SQLinjecion </p>
+        <p class="text-gray-300">Ingresando ' OR 1=1 -- ' vemos que el login es vulnerable a inyección SQL </p>
 
         <section class="mb-10">
-            <p class="text-gray-300">Con bursuit podemos capturar la peticion para poder usarla con sqlmap</p>
+            <p class="text-gray-300">Con Burp Suite capturamos la petición para poder usarla con sqlmap.</p>
             <img src="../Assets/mirame/2-peticion-capturada.png" class="mt-4 mb-4 rounded-lg shadow-lg" alt="inicio">
-            <p class="text-gray-300">Eata petición la guarde en log.txt</p>
+            <p class="text-gray-300">Esta petición la guardé en log.txt.</p>
 
             <pre><code class="language-bash">
             sqlmap -r log.txt --batch --random-agent --dbs 
@@ -158,9 +158,9 @@
             [ocultito.zip] secret.txt password: 
             </code></pre>
             <p class="text-gray-300">
-                Nos damos cuenta que tiene un archivo pero este becesita contraseña,
-                la desciframos y ahora el archivo ocultito.zip tambien necesita contraseña
-                y la encontramos con Johntheripper
+                Nos damos cuenta de que tiene un archivo oculto, pero necesita contraseña;
+                la desciframos y ahora el archivo ocultito.zip también necesita contraseña,
+                que encontramos con John the Ripper.
             </p>
             <pre><code class="language-bash">
             zip2john ocultito.zip > hash.txt
@@ -193,7 +193,7 @@
         <!-- ROOT -->
         <section class="mb-10">
         <h2 class="text-2xl font-semibold mb-2">👑 Escalada a root</h2>
-        <p class="text-gray-300">Miramos los premisos SUID</p>
+        <p class="text-gray-300">Miramos los permisos SUID</p>
 
 
         <pre><code class="language-bash">

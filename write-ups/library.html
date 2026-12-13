@@ -33,7 +33,7 @@
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
-    <h1 class="text-4xl font-bold mb-2">🔹Maquina: Library</h1>
+    <h1 class="text-4xl font-bold mb-2">🔹Máquina: Library</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 12/12/2025 | Categoría: LINUX </p>
 
     <section class="mb-8">
@@ -52,7 +52,7 @@
             Una vez dentro del sistema como usuario limitado, buscamos posibles vectores de escalada de privilegios.
         </p>
         <pre><code class="language-bash">
-            sudo nmap -p- -open -sS -sC -sV --min-rate 5000 -n -Pn 172.17.0.2
+            sudo nmap -p- --open -sS -sC -sV --min-rate 5000 -n -Pn 172.17.0.2
             
             PORT   STATE SERVICE VERSION
             22/tcp open  ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13 (Ubuntu Linux; protocol 2.0)
@@ -66,13 +66,13 @@
         </code></pre>
 
         <p class="text-gray-300 mt-4">
-            en el http hacemos descubrimiento con gobuster, con el cual encontramos index.php o haciendo un lfi 
-            encontramos JIFGHDS87GYDFIGD
+            En el HTTP hacemos descubrimiento de directorios con Gobuster y encontramos index.php, donde (también se puede con un LFI) 
+            encontramos la cadena JIFGHDS87GYDFIGD.
         </p>
         <img src="../Assets/library/LFI-2.png" class="mt-4 mb-4 rounded-lg shadow-lg" alt="inicio">
 
         <p class="text-gray-300 mt-4">
-            Suponiendo que es un acontraseña hacemos fuerza bruta
+            Suponiendo que es una contraseña, hacemos fuerza bruta para encontrar el usuario:
         </p>
 
         <pre><code class="language-bash">
@@ -81,9 +81,10 @@
             [22][ssh] host: 172.17.0.2   login: carlos   password: JIFGHDS87GYDFIGD
         </code></pre>
 
+    </section>
     <section class="mb-8">
         <p class="text-gray-300 mb-4">
-            ya tenemos las una via de entrada, entonces, nos conectamos vía SSH como el usuario <code>carlos</code> a la IP de la máquina vulnerable:
+            Ya tenemos una vía de entrada, así que nos conectamos vía SSH como el usuario <code>carlos</code> a la IP de la máquina vulnerable:
         </p>
 
         <pre><code class="language-bash">
@@ -107,7 +108,7 @@
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">💣 Explotación / Resolución</h2>
         <p class="text-gray-300 mb-4">
-            Efectivamente, pero como no podemos modificar script.py lo eliminamos
+            Efectivamente, pero como no podemos modificar script.py, lo eliminamos
         </p>
 
         <pre><code class="language-bash">

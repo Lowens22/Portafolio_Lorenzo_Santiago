@@ -33,7 +33,7 @@
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
-    <h1 class="text-4xl font-bold mb-2">🔹Maquina: Consolelog</h1>
+    <h1 class="text-4xl font-bold mb-2">🔹Máquina: Consolelog</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 24/08/2025 | Categoría: LINUX </p>
 
     <section class="mb-8">
@@ -51,7 +51,7 @@
             El análisis comenzó con un reconocimiento básico utilizando herramientas de enumeración para comprender los servicios expuestos.
         </p>
         <pre><code class="language-bash">
-            sudo nmap -p- -open -O -sS -sCV -min-rate 5000 -n -Pn -vvv 172.17.0.2
+            sudo nmap -p- --open -O -sS -sCV --min-rate 5000 -n -Pn -vvv 172.17.0.2
             
             PORT     STATE SERVICE REASON         VERSION
             80/tcp   open  http    syn-ack ttl 64 Apache httpd 2.4.61 ((Debian))
@@ -72,7 +72,7 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            entramos a Mi sitio, el cual no sirvio de nada
+            Entramos a "Mi sitio", que no sirvió de nada.
         </p>
 
         <img src="../Assets/consolelog/1_index.png" class="mb-4" alt="inicio">
@@ -96,13 +96,13 @@
         <img src="../Assets/consolelog/2_dir_backend.png" class="mb-4" alt="inicio">
         
         <p class="text-gray-300 mb-4">
-            Entramos a server.js ya que los otros archivos se crean automaticamente cuando se usa Node.js:
+            Entramos a server.js ya que los otros archivos se crean automáticamente cuando se usa Node.js:
         </p>
 
         <img src="../Assets/consolelog/3_server-js.png" class="mb-4" alt="inicio">
 
         <p class="text-gray-300 mb-4">
-            Encontramos lapassworddebackupmaschingonadetodas que usaremos para hacer fuerza bruta sobre ssh:
+            Encontramos lapassworddebackupmaschingonadetodas que usaremos para hacer fuerza bruta sobre SSH:
         </p>
 
         <pre><code class="language-bash">
@@ -119,6 +119,7 @@
             Ya tenemos el usuario y la contraseña.
         </p>
 
+    </section>
     <!-- Explotación / Resolución -->
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">💣 Escalada de privilegios / Resolución</h2>

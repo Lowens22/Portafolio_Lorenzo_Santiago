@@ -34,7 +34,7 @@
     <main class="max-w-4xl mx-auto px-6 py-12">
 
     <h1 class="text-4xl font-bold mb-2">🔹Máquina: JASON</h1>
-    <p class="text-gray-400 text-sm mb-8">📅 Publicado el <!-- TODO: fecha --> | Categoría: WEB / JWT </p>
+    <p class="text-gray-400 text-sm mb-8">📅 Publicado el 07/06/2026 | Categoría: WEB / JWT </p>
 
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">📝 Descripción</h2>
@@ -53,7 +53,7 @@
             Se comenzó con un escaneo de puertos completo:
         </p>
         <pre><code class="language-bash">
-sudo nmap -p- -open -sS -sC -sV --min-rate 5000 -n -Pn 172.17.0.2
+sudo nmap -p- --open -sS -sC -sV --min-rate 5000 -n -Pn 172.17.0.2
         </code></pre>
 
         <img src="../Assets/jason/1-nmap.png" class="mt-4 mb-4 rounded-lg shadow-lg" alt="resultado nmap">
@@ -152,7 +152,7 @@ python3 jwt_tool.py "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VyX2lkIjo1LCJ1c2
             y se quería escalar a administrador. Decodificando el payload:
         </p>
         <p class="text-gray-300 mb-4">
-            Se crackeo el secreto HMAC contra <code>rockyou.txt</code>:
+            Se crackeó el secreto HMAC contra <code>rockyou.txt</code>:
         </p>
         <pre><code class="language-bash">
 python3 jwt_tool.py eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJndWVzdF91c2VyIiwicm9sZSI6Imd1ZXN0IiwiaWF0IjoxNzgzMzk3MDg5LCJleHAiOjE3ODM0MDA2ODl9.xAS0b28MU2H78Davbw1VR46cn15ggg42rF52M3-rIQU -C -d /usr/share/wordlists/rockyou.txt

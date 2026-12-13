@@ -36,20 +36,16 @@
     <main class="max-w-4xl mx-auto px-6 py-12">
 
     <!-- Título y fecha -->
-    <h1 class="text-4xl font-bold mb-2">🔹 Maquina: Troll1</h1>
+    <h1 class="text-4xl font-bold mb-2">🔹 Máquina: Troll1</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 29/07/2025 | Categoría: WEB / PWN / FORENSE / CRYPTO</p>
 
     <!-- Introducción -->
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">📝 Descripción</h2>
         <p class="text-gray-300 leading-relaxed">
-            Tr0ll se inspiró en el constante troleo de las máquinas en los laboratorios de OSCP.
-            El objetivo es simple: obtener root y obtener Proof.txt del directorio /root.
-            ¡No apto para quienes se frustran fácilmente! ¡Advertencia: hay trolls por delante!
-            Dificultad: Principiante; Tipo: boot2root
-            ¡Un agradecimiento especial a @OS_Eagle11 y @superkojiman por su paciencia durante las pruebas hasta obtener root!
-            La máquina debería obtener una IP mediante DHCP. Si tienes algún problema, contáctame para obtener la contraseña y que funcione.
-            ¡Siempre agradezco tus comentarios!
+            Máquina boot2root de VulnHub, de dificultad principiante, inspirada en el constante "troleo"
+            de los laboratorios de OSCP: está llena de pistas falsas. El objetivo es obtener root y leer
+            el archivo Proof.txt del directorio /root.
         </p>
     </section>
 
@@ -57,12 +53,12 @@
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">🔍 Análisis inicial</h2>
         <p class="text-gray-300 mb-4">
-            Explica los primeros pasos: enumeración, análisis de binario, revisión del tráfico, etc.
+            Comenzamos con un escaneo de puertos con nmap para identificar los servicios expuestos.
         </p>
 
         <!-- Ejemplo de bloque de código -->
         <pre><code class="language-bash">
-            # Ejemplo: escaneo con nmap
+            # Escaneo de puertos con nmap
             sudo nmap -O -sV 192.168.56.108
 
             # Resultado:
@@ -75,13 +71,13 @@
 
         <h2 class="text-2xl font-semibold mb-2">🔍 Análisis siguiente</h2>
         <p class="text-gray-300 mb-4">
-            Si bien pagina solo contenia una imagen troll y al buscar directorios no encontraria nada importante
-            , si pude conectarme de manera anonima a ftp, el cual me dejo descargar un archivo llamado lol.pcap 
-            en el cual  encontre el mensaje de:
+            Si bien la página solo contenía una imagen troll y al buscar directorios no encontré nada importante
+            , sí pude conectarme de manera anónima a FTP, que me dejó descargar un archivo llamado lol.pcap, 
+            en el cual encontré el mensaje:
             Well, well, well, aren't you just a clever little devil, you almost found the sup3rs3cr3tdirlol :-P
             Sucks, you were so close... gotta TRY HARDER!
 
-            Despues me di cuenta que sup3rs3cr3tdirlol era un directorio, en este descargue un archivo roflmao
+            Después me di cuenta de que sup3rs3cr3tdirlol era un directorio; en él descargué un archivo llamado roflmao.
         </p>
         <pre><code class="language-python">
             ./roflmao
@@ -89,10 +85,10 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            Cuando vi esto 0x0856BF pense que se trataba de una explotación de binarios,
+            Cuando vi 0x0856BF pensé que se trataba de una explotación de binarios,
             muy probablemente relacionado con un buffer overflow, donde el programa te da una dirección de memoria específica (0x0856BF)
-            pero no habia nada y una vez mas era una direccion, tenia dos archivos los cuales eras los usuarios y contraseñas.
-            con estos aplycamos fueza bruta en ssh
+            Pero no había nada de eso: una vez más era una dirección (un directorio), que tenía dos archivos con usuarios y contraseñas.
+            Con estos aplicamos fuerza bruta en SSH:
         </p>
         <pre><code class="language-python">
             hydra -L user.txt -p Pass.txt ssh://192.168.56.108
@@ -104,9 +100,9 @@
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">💣 Explotación / Resolución</h2>
         <p class="text-gray-300 mb-4">
-            Ya tenenia acceso pero tenia que elevar mis privilegios, encontre un archivo llamado
-            cleaner.py el cual se ejecutaba para limpiar /tmp/* cada cierto tiempo, a este lo modifique ya que tenia los permisos
-            y hice un Payload reverse shell en Python y asi obtuve el user de root.
+            Ya tenía acceso, pero tenía que elevar mis privilegios. Encontré un archivo llamado
+            cleaner.py el cual se ejecutaba para limpiar /tmp/* cada cierto tiempo; lo modifiqué, ya que tenía los permisos,
+            e hice un payload de reverse shell en Python; así obtuve acceso como root.
         </p>
 
         <pre><code class="language-python">
@@ -134,7 +130,7 @@
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">🏆 Resultado</h2>
         <p class="text-gray-300">
-            Finalmente, lei el archivo proof.txt y obtuve la flag:
+            Finalmente, leí el archivo proof.txt y obtuve la flag:
         </p>
             <pre><code class="language-python">
                 cat proof.txt

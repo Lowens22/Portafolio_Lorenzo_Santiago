@@ -33,7 +33,7 @@
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
-    <h1 class="text-4xl font-bold mb-2">🔹Maquina: Escolares</h1>
+    <h1 class="text-4xl font-bold mb-2">🔹Máquina: Walking Dead</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 19/08/2025 | Categoría: LINUX </p>
 
     <section class="mb-8">
@@ -51,7 +51,7 @@
             El análisis comenzó con un reconocimiento básico utilizando herramientas de enumeración para comprender los servicios expuestos.
         </p>
         <pre><code class="language-bash">
-            sudo nmap -p- -open -O -sS -sC -min-rate 5000 -n -Pn 172.17.0.2
+            sudo nmap -p- --open -O -sS -sC --min-rate 5000 -n -Pn 172.17.0.2
             
                 PORT   STATE SERVICE
                 22/tcp open  ssh
@@ -65,7 +65,7 @@
 
         <p class="text-gray-300 mb-4">
             En el inicio vemos que el atributo href="hidden/.shell.php" es una redirección hacia ese recurso, 
-            es decir, si lo visitas manualmente en el navegador (http://172.17.0.2/hidden/.shell.php)
+            es decir, se puede visitar manualmente en el navegador (http://172.17.0.2/hidden/.shell.php)
         </p>
 
         <img src="../Assets/walking_dead/1_172.17.0.2.png" class="mb-4" alt="inicio">
@@ -78,8 +78,8 @@
         <img src="../Assets/walking_dead/2_shell-web.png" class="mb-4" alt="inicio">
 
         <p class="text-gray-300 mb-4">
-            Efectivamente, aprovechando esto nos devolvemos una shell 
-            pero la vovemos a url con burp suite:
+            Efectivamente. Aprovechando esto nos enviamos una reverse shell, 
+            pero antes codificamos el comando en formato URL con Burp Suite:
         </p>
 
         <img src="../Assets/walking_dead/3_burp-suit.png" class="mb-4" alt="inicio">
@@ -98,7 +98,7 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            Mejore la shell con:
+            Mejoré la shell con:
         </p>
 
         <pre><code class="language-bash">
@@ -127,6 +127,7 @@
                 /usr/bin/sudo
         </code></pre>
 
+    </section>
     <!-- Explotación / Resolución -->
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">💣 Escalada de privilegios / Resolución</h2>

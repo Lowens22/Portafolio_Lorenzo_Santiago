@@ -33,7 +33,7 @@
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
-    <h1 class="text-4xl font-bold mb-2">🔹Maquina: inj3ct0rss</h1>
+    <h1 class="text-4xl font-bold mb-2">🔹Máquina: inj3ct0rss</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 26/08/2025 | Categoría: LINUX </p>
 
     <section class="mb-8">
@@ -51,7 +51,7 @@
             El análisis comenzó con un reconocimiento básico utilizando herramientas de enumeración para comprender los servicios expuestos.
         </p>
         <pre><code class="language-bash">
-            sudo nmap -p- -open -O -sS -sCV -min-rate 5000 -n -Pn -vvv 172.17.0.2
+            sudo nmap -p- --open -O -sS -sCV --min-rate 5000 -n -Pn -vvv 172.17.0.2
             
             PORT   STATE SERVICE REASON         VERSION
             22/tcp open  ssh     syn-ack ttl 64 OpenSSH 9.6p1 Ubuntu 3ubuntu13.4 (Ubuntu Linux; protocol 2.0)
@@ -68,7 +68,7 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            entramos a Inj3ct0rs CTF, en la cual nos deja iniciar sesion o registrarnos
+            Entramos a Inj3ct0rs CTF, que nos deja iniciar sesión o registrarnos.
         </p>
 
         <img src="../Assets/Inj3ct0rss/1-index.png" class="mb-4" alt="inicio">
@@ -76,7 +76,7 @@
         <img src="../Assets/Inj3ct0rss/2-inicio-sesion.png" class="mb-4" alt="inicio">
 
         <p class="text-gray-300 mb-4">
-            Probamos realizar un sqlinjeccion, el cual fue exitoso y usamos sqlmap para tener mas informacion
+            Probamos una inyección SQL, que resultó exitosa, y usamos sqlmap para obtener más información.
         </p>
         <img src="../Assets/Inj3ct0rss/3-sql-injeccion.png" class="mb-4" alt="inicio">
 
@@ -133,7 +133,7 @@
         <img src="../Assets/Inj3ct0rss/4-directorio-oculto.png" class="mb-4" alt="inicio">
 
         <p class="text-gray-300 mb-4">
-            Descargamos el secret.zip, el cual tenia contraseña entonces hacemos fuerza bruta con Jonh the Ripper:
+            Descargamos secret.zip, que tenía contraseña, así que hacemos fuerza bruta con John the Ripper:
         </p>
 
         <pre><code class="language-bash">
@@ -158,7 +158,7 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            Ya tenemos la contraseña que era computer, el contenido es:
+            Ya tenemos la contraseña, que era computer. El contenido es:
         </p>
 
         <img src="../Assets/Inj3ct0rss/5-confidencial-txt.png" class="mb-4" alt="inicio">
@@ -187,6 +187,7 @@
             whoami
             capa        
         </code></pre>
+    </section>
     <!-- Explotación / Resolución -->
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">💣 Escalada de privilegios / Resolución</h2>

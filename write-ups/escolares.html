@@ -33,7 +33,7 @@
 
     <main class="max-w-4xl mx-auto px-6 py-12">
 
-    <h1 class="text-4xl font-bold mb-2">🔹Maquina: Escolares</h1>
+    <h1 class="text-4xl font-bold mb-2">🔹Máquina: Escolares</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 18/08/2025 | Categoría: LINUX </p>
 
     <section class="mb-8">
@@ -51,7 +51,7 @@
             El análisis comenzó con un reconocimiento básico utilizando herramientas de enumeración para comprender los servicios expuestos.
         </p>
         <pre><code class="language-bash">
-            sudo nmap -p- -open -O -sS -sC -min-rate 5000 -n -Pn 172.17.0.2
+            sudo nmap -p- --open -O -sS -sC --min-rate 5000 -n -Pn 172.17.0.2
             
             PORT   STATE SERVICE
                 22/tcp open  ssh
@@ -63,7 +63,7 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            al ver el purto 80 abirto entramos en la web y hacemos reconocimiento de los directorios, 
+            Al ver el puerto 80 abierto, entramos en la web y hacemos reconocimiento de los directorios; 
             entre los muchos que hay nos importa este:
         </p>
 
@@ -74,10 +74,10 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            Entonces observando la pagina en la seccion de profesores, vemos que hay un profe que es el admin,
-            con sus datos creamos un diccionario personalizado con cupp, lo siguiente es 
-            realizar fuerza bruta sobre el panel de login, yo por probar el panel de wp 
-            me di cuenta que el usuario era luisillo, pero la contraseña si la tuve que 
+            Observando la página, en la sección de profesores vemos que hay un profesor que es el admin.
+            Con sus datos creamos un diccionario personalizado con CUPP; lo siguiente es 
+            realizar fuerza bruta sobre el panel de login. Probando el panel de WordPress 
+            me di cuenta de que el usuario era luisillo, pero la contraseña sí la tuve que 
             encontrar con fuerza bruta:
         </p>
 
@@ -90,8 +90,8 @@
         </code></pre>
 
         <p class="text-gray-300 mb-4">
-            Teniendo acceso a el panel de wordpres como admin subimos un archivo que nos devuelve una shell
-            creado con "https://www.revshells.com/", nos ponemos a la escucha y ya tenemos la reverse shell
+            Con acceso al panel de WordPress como admin, subimos un archivo que nos devuelve una shell
+            creado con "https://www.revshells.com/"; nos ponemos a la escucha y ya tenemos la reverse shell.
         </p>
 
         <pre><code class="language-bash">
@@ -123,7 +123,7 @@
 
         
         <p class="text-gray-300 mb-4">
-            El pivoteo se realizo de la suiguiente manera:
+            El pivoteo se realizó de la siguiente manera:
         </p>
 
         <pre><code class="language-bash">
@@ -145,6 +145,7 @@
         </code></pre>
 
 
+    </section>
     <!-- Explotación / Resolución -->
     <section class="mb-8">
         <h2 class="text-2xl font-semibold mb-2">💣 Escalada de privilegios / Resolución</h2>
