@@ -12,3 +12,9 @@ pre {
     word-break: break-word;
 }
 
+
+/* Que el menú fijo no tape los títulos al saltar a una sección */
+html {
+    scroll-padding-top: 4.5rem;
+    scroll-behavior: smooth;
+}

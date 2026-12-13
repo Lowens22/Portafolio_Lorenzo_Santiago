@@ -17,23 +17,40 @@
 
     <nav class="bg-gray-800 text-white sticky top-0 z-50 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-            <div class="flex-shrink-0">
-            <h1>Santiago Lorenzo</h1>
-            </div>
-            <div class="hidden md:flex space-x-4">
-            <a href="../index.html#inicio" class="hover:text-blue-400 transition">Inicio</a>
-            <a href="../index.html#certificados" class="hover:text-blue-400 transition">Certificaciones</a>
-            <a href="../index.html#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
-            <a href="../writeup.html" class="hover:text-blue-400 transition">Write-ups</a>
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <a href="../index.html#inicio" class="font-semibold text-lg">Santiago Lorenzo</a>
+                </div>
+                <div class="hidden md:flex space-x-4">
+                    <a href="../index.html#inicio" class="hover:text-blue-400 transition">Inicio</a>
+                    <a href="../index.html#certificados" class="hover:text-blue-400 transition">Certificaciones</a>
+                    <a href="../index.html#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
+                    <a href="../writeup.html" class="hover:text-blue-400 transition">Write-ups</a>
+                </div>
+                <button id="menu-btn" type="button" class="md:hidden p-2 rounded hover:bg-gray-700 focus:outline-none"
+                    aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg id="icono-abrir" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icono-cerrar" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
             </div>
         </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
+            <div class="px-4 py-2 flex flex-col">
+                <a href="../index.html#inicio" class="py-3 hover:text-blue-400 transition">Inicio</a>
+                <a href="../index.html#certificados" class="py-3 hover:text-blue-400 transition">Certificaciones</a>
+                <a href="../index.html#proyectos" class="py-3 hover:text-blue-400 transition">Proyectos</a>
+                <a href="../writeup.html" class="py-3 hover:text-blue-400 transition">Write-ups</a>
+            </div>
         </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-6 py-12">
+    <main class="max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
 
-    <h1 class="text-4xl font-bold mb-2">🔹Máquina: JASON</h1>
+    <h1 class="text-3xl md:text-4xl font-bold mb-2 break-words">🔹Máquina: JASON</h1>
     <p class="text-gray-400 text-sm mb-8">📅 Publicado el 07/06/2026 | Categoría: WEB / JWT </p>
 
     <section class="mb-8">
@@ -264,5 +281,6 @@ python3 jwt_tool.py \
 
     </main>
 
+    <script src="../js/menu.js"></script>
 </body>
 </html>

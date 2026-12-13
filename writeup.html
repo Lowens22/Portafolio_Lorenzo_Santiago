@@ -16,7 +16,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex-shrink-0">
-                    <h1>Santiago Lorenzo</h1>
+                    <a href="index.html#inicio" class="font-semibold text-lg">Santiago Lorenzo</a>
                 </div>
                 <div class="hidden md:flex space-x-4">
                     <a href="index.html#inicio" class="hover:text-blue-400 transition">Inicio</a>
@@ -24,23 +24,40 @@
                     <a href="index.html#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
                     <a href="writeup.html" class="hover:text-blue-400 transition">Write-ups</a>
                 </div>
+                <button id="menu-btn" type="button" class="md:hidden p-2 rounded hover:bg-gray-700 focus:outline-none"
+                    aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg id="icono-abrir" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icono-cerrar" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
+            <div class="px-4 py-2 flex flex-col">
+                <a href="index.html#inicio" class="py-3 hover:text-blue-400 transition">Inicio</a>
+                <a href="index.html#certificados" class="py-3 hover:text-blue-400 transition">Certificaciones</a>
+                <a href="index.html#proyectos" class="py-3 hover:text-blue-400 transition">Proyectos</a>
+                <a href="writeup.html" class="py-3 hover:text-blue-400 transition">Write-ups</a>
             </div>
         </div>
     </nav>
 
     <!-- Encabezado -->
-    <header class="text-center py-12">
-        <h1 class="text-5xl font-bold">Write-ups de CTF</h1>
+    <header class="text-center py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold">Write-ups de CTF</h1>
         <p class="mt-4 text-lg text-gray-300">Aquí comparto las soluciones y análisis de los retos CTF que he resuelto</p>
     </header>
 
     <!-- Lista de Write-ups -->
-    <section class="container mx-auto px-8 pb-16 space-y-6">
+    <section class="container mx-auto px-4 md:px-8 pb-16 space-y-6">
 
 
         <!-- Write-up -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">VulnHub - Troll1</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">VulnHub - Troll1</h2>
             <p class="mt-2 text-gray-300">
                 Máquina boot2root llena de pistas falsas: enumeración, fuerza bruta por SSH y escalada de privilegios a root.
             </p>
@@ -53,7 +70,7 @@
         <!-- write-ups -->
         
                 <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Paradise</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Paradise</h2>
             <p class="mt-2 text-gray-300">
                 Cadena en Base64 escondida en la web, fuerza bruta por SSH y escalada a root con un binario SUID.
             </p>
@@ -65,7 +82,7 @@
 
             <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - ShowTime</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - ShowTime</h2>
             <p class="mt-2 text-gray-300">
                 Inyección SQL con sqlmap, ejecución de comandos desde un panel de administración, fuerza bruta por SSH y escalada encadenada con sudo (joe → luciano → root).
             </p>
@@ -77,7 +94,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Escolares</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Escolares</h2>
             <p class="mt-2 text-gray-300">
                 Diccionario personalizado con CUPP a partir de los datos de un profesor, fuerza bruta en WordPress, reverse shell y escalada de privilegios.
             </p>
@@ -90,7 +107,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Walking Dead</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Walking Dead</h2>
             <p class="mt-2 text-gray-300">
                 Web shell oculta en el código de la página, reverse shell y escalada de privilegios mediante binarios SUID.
             </p>
@@ -102,7 +119,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Consolelog</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Consolelog</h2>
             <p class="mt-2 text-gray-300">
                 Fuzzing web para encontrar una contraseña en el código de Node.js (server.js), fuerza bruta por SSH y escalada de privilegios con sudo.
             </p>
@@ -114,7 +131,7 @@
 
                 <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - inj3ct0rss</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - inj3ct0rss</h2>
             <p class="mt-2 text-gray-300">
                 Inyección SQL con sqlmap, crackeo de un ZIP protegido con John the Ripper, acceso por SSH y escalada de privilegios.
             </p>
@@ -126,7 +143,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Winterfell</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Winterfell</h2>
             <p class="mt-2 text-gray-300">
                 Máquina inspirada en Juego de Tronos: diccionario con pistas de la web, fuerza bruta sobre SMB, decodificación Base64, movimiento lateral entre usuarios y escalada con un script privilegiado.
             </p>
@@ -138,7 +155,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Walkingcms</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Walkingcms</h2>
             <p class="mt-2 text-gray-300">
                 Enumeración de WordPress con WPScan, fuerza bruta en el login, reverse shell modificando functions.php y escalada con binarios SUID.
             </p>
@@ -150,7 +167,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Mirame</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Mirame</h2>
             <p class="mt-2 text-gray-300">
                 Inyección SQL en un login, esteganografía para extraer un archivo oculto en una imagen, crackeo de su contraseña y escalada de privilegios.
             </p>
@@ -162,7 +179,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Anonymouspingu</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Anonymouspingu</h2>
             <p class="mt-2 text-gray-300">
                 Enumeración por FTP/HTTP, subida de webshell y escalada en cadena 
                 (www-data → pingu → gladys → root) aprovechando permisos sudo inseguros.
@@ -175,7 +192,7 @@
 
         <!-- write-ups -->
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Library</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Library</h2>
             <p class="mt-2 text-gray-300">
                 Enumeración con nmap, descubrimiento de directorios con Gobuster, fuerza bruta con Hydra y escalada de privilegios aprovechando permisos sudo inseguros.
             </p>
@@ -186,7 +203,7 @@
         </div>
 
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Elevator</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Elevator</h2>
             <p class="mt-2 text-gray-300">
                 Enumeración con nmap, descubrimiento de directorios con Gobuster, bypass de filtros de subida de archivos y escalada de privilegios aprovechando permisos sudo inseguros.
             </p>
@@ -196,7 +213,7 @@
             </div>
         </div>
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Crystalteam</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Crystalteam</h2>
             <p class="mt-2 text-gray-300">
                 Explotación de inyecciones SQL en consultas MySQL para acceder a la base de datos y extraer información sensible.
             </p>
@@ -206,7 +223,7 @@
             </div>
         </div>
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Jason</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Jason</h2>
             <p class="mt-2 text-gray-300">
                 Ataques a JWT en dos niveles: escalar desde una cuenta con pocos privilegios hasta convertirse en administrador.
             </p>
@@ -216,7 +233,7 @@
             </div>
         </div>
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Crossfi</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Crossfi</h2>
             <p class="mt-2 text-gray-300">
                 Explotación de CSRF en dos niveles: primero en el cambio de contraseña y después en un formulario que no incluye el token CSRF.
             </p>
@@ -227,7 +244,7 @@
         </div>
 
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - Crackoff</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - Crackoff</h2>
             <p class="mt-2 text-gray-300">
                 Laboratorio para practicar el bypass de autenticación con inyección SQL,
                 volcado de la base de datos con sqlmap y cracking de credenciales.
@@ -239,7 +256,7 @@
         </div>
 
         <div class="bg-gray-800 p-6 rounded-lg project-card">
-            <h2 class="text-3xl font-semibold">Dockerlabs - ApacheByte</h2>
+            <h2 class="text-2xl md:text-3xl font-semibold break-words">Dockerlabs - ApacheByte</h2>
             <p class="mt-2 text-gray-300">
                 Explotación de una subida de archivos insegura en un panel de administración.
             </p>
@@ -251,5 +268,6 @@
 
     </section>
 
+    <script src="js/menu.js"></script>
 </body>
 </html>

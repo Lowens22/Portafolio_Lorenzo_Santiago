@@ -17,14 +17,31 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex-shrink-0">
-                    <h1>Santiago Lorenzo</h1>
+                    <a href="index.html#inicio" class="font-semibold text-lg">Santiago Lorenzo</a>
                 </div>
                 <div class="hidden md:flex space-x-4">
-                    <a href="#inicio" class="hover:text-blue-400 transition">Inicio</a>
-                    <a href="#certificados" class="hover:text-blue-400 transition">Certificaciones</a>
-                    <a href="#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
+                    <a href="index.html#inicio" class="hover:text-blue-400 transition">Inicio</a>
+                    <a href="index.html#certificados" class="hover:text-blue-400 transition">Certificaciones</a>
+                    <a href="index.html#proyectos" class="hover:text-blue-400 transition">Proyectos</a>
                     <a href="writeup.html" class="hover:text-blue-400 transition">Write-ups</a>
                 </div>
+                <button id="menu-btn" type="button" class="md:hidden p-2 rounded hover:bg-gray-700 focus:outline-none"
+                    aria-label="Abrir menú" aria-controls="mobile-menu" aria-expanded="false">
+                    <svg id="icono-abrir" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="icono-cerrar" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700">
+            <div class="px-4 py-2 flex flex-col">
+                <a href="index.html#inicio" class="py-3 hover:text-blue-400 transition">Inicio</a>
+                <a href="index.html#certificados" class="py-3 hover:text-blue-400 transition">Certificaciones</a>
+                <a href="index.html#proyectos" class="py-3 hover:text-blue-400 transition">Proyectos</a>
+                <a href="writeup.html" class="py-3 hover:text-blue-400 transition">Write-ups</a>
             </div>
         </div>
     </nav>
@@ -35,7 +52,7 @@
         <img src="./Assets/Banner.jpg" alt="Banner"
             class="absolute inset-0 -z-10 w-full h-full object-cover object-right md:object-center opacity-40">
         <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
-            <h1 class="text-7xl font-bold text-white">¡Hola! Soy Santiago Lorenzo</h1>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-bold text-white">¡Hola! Soy Santiago Lorenzo</h1>
             <p class="mt-4 text-lg text-white">Pentester Junior | Ciberseguridad ofensiva</p>
             <a href="./Assets/CV_Lorenzo_Santiago.pdf" download="CV_Lorenzo_Santiago"
                 class="mt-6 inline-block bg-blue-500 px-6 py-2 rounded-lg text-white hover:bg-blue-700">Descargar mi Curriculum Vitae
@@ -43,7 +60,7 @@
         </div>
     </header>
 
-    <div id="certificados" class="max-w-4xl w-full mx-auto bg-white p-6 rounded-lg shadow-md">
+    <div id="certificados" class="max-w-5xl mx-4 xl:mx-auto bg-white p-4 md:p-6 rounded-lg shadow-md">
         <h1 class="text-2xl font-bold text-gray-800 mb-4">Certificaciones:</h1>
         <p class="text-gray-600 mb-10"></p>
 
@@ -140,7 +157,7 @@
 
 
     <!-- Proyectos -->
-    <section id="proyectos" class="container mx-auto px-8 py-16">
+    <section id="proyectos" class="container mx-auto px-4 md:px-8 py-16">
         <h2 class="text-3xl font-semibold mb-4">Proyectos</h2>
         <div class="space-y-6">
             <div class="bg-gray-800 p-6 rounded-lg mb-4 project-card">
@@ -196,6 +213,7 @@
     </footer>
 
 
+    <script src="js/menu.js"></script>
 </body>
 
 </html>
